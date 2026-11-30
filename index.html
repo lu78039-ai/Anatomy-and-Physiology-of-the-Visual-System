@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>驗光師眼球解剖生理學 3D 互動圖譜</title>
+  <!-- PWA 手機與 iPad 桌面安裝及全螢幕獨立應用程式設定（iOS Safari ＋ Android Chrome） -->
+  <link rel="manifest" href="./manifest.json?v=1" />
+  <meta name="theme-color" content="#eae5dc" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="眼球解剖3D" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=1" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1" />
   <style>
     :root {
       --bg-canvas-start: #f8f6f1;
@@ -31,11 +40,16 @@
       --radius-lg: 14px;
       --radius-md: 10px;
       --radius-sm: 6px;
-      --topbar-h: 52px;
-      --left-w: 268px;
-      --right-w: 348px;
+      --topbar-h: 56px;
+      --left-w: 274px;
+      --right-w: 368px;
+      --ui-scale: 1.12;
       --font-sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
     }
+
+    body.uisize-md { --ui-scale: 1.00; }
+    body.uisize-lg { --ui-scale: 1.12; }
+    body.uisize-xl { --ui-scale: 1.24; }
 
     * {
       box-sizing: border-box;
@@ -79,12 +93,12 @@
     .label-3d {
       position: absolute;
       transform: translate(-50%, -50%);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid rgba(15, 23, 42, 0.18);
       color: var(--text-main);
-      font-size: 11.5px;
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
@@ -123,20 +137,20 @@
       z-index: 10;
     }
 
-    /* 頂部導覽列 */
+    /* 頂部導覽列（支援 iOS 劉海安全區與窄螢幕橫向滑動防裁切） */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: var(--topbar-h);
+      min-height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 12px 0 12px;
       z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 0 14px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-bottom: 1px solid var(--border-soft);
       backdrop-filter: blur(10px);
     }
@@ -144,12 +158,13 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: calc(14.5px * var(--ui-scale));
       font-weight: 800;
       letter-spacing: 0.02em;
       white-space: nowrap;
@@ -163,7 +178,7 @@
       gap: 5px;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--ui-scale));
       font-weight: 700;
       background: rgba(2, 132, 199, 0.12);
       color: var(--accent-blue-dark);
@@ -174,7 +189,7 @@
     .od-badge {
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: calc(11px * var(--ui-scale));
       font-weight: 700;
       background: rgba(15, 23, 42, 0.06);
       color: var(--text-sub);
@@ -186,7 +201,15 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      min-width: 0;
+      padding: 4px 0;
+    }
+
+    .topbar-actions::-webkit-scrollbar {
+      display: none;
     }
 
     .btn {
@@ -195,13 +218,14 @@
       background: #ffffff;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 12px;
+      font-size: calc(12.5px * var(--ui-scale));
       font-weight: 700;
       padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .btn:hover {
@@ -264,7 +288,7 @@
     }
 
     .panel-header h2 {
-      font-size: 13px;
+      font-size: calc(13.5px * var(--ui-scale));
       font-weight: 800;
       color: var(--text-main);
     }
@@ -285,9 +309,9 @@
       background: transparent;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: calc(13px * var(--ui-scale));
       font-weight: 600;
-      padding: 7px 9px;
+      padding: 8px 10px;
       border-radius: 8px;
       cursor: pointer;
       display: flex;
@@ -332,7 +356,7 @@
     }
 
     .layer-box-title {
-      font-size: 12px;
+      font-size: calc(12.5px * var(--ui-scale));
       font-weight: 800;
       color: var(--text-sub);
       margin-bottom: 6px;
@@ -343,8 +367,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12px;
-      margin-bottom: 5px;
+      font-size: calc(12.5px * var(--ui-scale));
+      margin-bottom: 6px;
     }
 
     .layer-row label {
@@ -392,9 +416,9 @@
       background: #ffffff;
       color: var(--text-sub);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 600;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.14s ease;
@@ -415,25 +439,25 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 10px 11px;
+      padding: 11px 12px;
     }
 
     .info-card h3 {
-      font-size: 14px;
+      font-size: calc(14.5px * var(--ui-scale));
       font-weight: 800;
       color: var(--text-main);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .info-en {
-      font-size: 11.5px;
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 600;
       color: var(--accent-blue-dark);
       margin-bottom: 6px;
     }
 
     .info-section-title {
-      font-size: 13.5px;
+      font-size: calc(13px * var(--ui-scale));
       font-weight: 800;
       color: var(--text-sub);
       margin-bottom: 6px;
@@ -442,8 +466,8 @@
 
     .exam-list {
       padding-left: 18px;
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: calc(13.5px * var(--ui-scale));
+      line-height: 1.66;
       color: var(--text-main);
       display: flex;
       flex-direction: column;
@@ -454,8 +478,8 @@
       border-top: 1px dashed rgba(15, 23, 42, 0.12);
       padding-top: 8px;
       margin-top: 8px;
-      font-size: 13.5px;
-      line-height: 1.55;
+      font-size: calc(13px * var(--ui-scale));
+      line-height: 1.58;
     }
 
     .formula-item:first-child {
@@ -471,7 +495,7 @@
     }
 
     .formula-src {
-      font-size: 12px;
+      font-size: calc(11.5px * var(--ui-scale));
       color: var(--text-muted);
     }
 
@@ -589,13 +613,13 @@
       cursor: move;
     }
 
-    /* 底部參數控制列 */
+    /* 底部參數控制列（支援 iPhone 底部安全區） */
     .bottom-dock {
       position: fixed;
       left: 10px;
       right: 10px;
-      bottom: 10px;
-      min-height: 108px;
+      bottom: max(10px, env(safe-area-inset-bottom, 0px));
+      min-height: 110px;
       z-index: 22;
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border-soft);
@@ -619,7 +643,7 @@
     .slider-group {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
       min-width: 175px;
       flex: 1;
     }
@@ -628,7 +652,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
+      font-size: calc(12.5px * var(--ui-scale));
       font-weight: 700;
       color: var(--text-main);
     }
@@ -655,11 +679,12 @@
       background: #ffffff;
       color: var(--text-sub);
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: calc(12px * var(--ui-scale));
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .seg-btn.active {
@@ -689,7 +714,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: calc(11.5px * var(--ui-scale));
       font-weight: 800;
       color: var(--accent-blue-dark);
     }
@@ -699,10 +724,10 @@
     }
 
     .live-sentence-text {
-      font-size: 13px;
+      font-size: calc(13.5px * var(--ui-scale));
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* 模態視窗（大占比友善閱讀版面 ＋ 動態字級縮放） */
@@ -890,8 +915,8 @@
       box-shadow: var(--shadow-md);
     }
 
-    /* 行動裝置與窄視窗響應式（斷點 900 px） */
-    @media (max-width: 900px) {
+    /* 行動裝置、iPad 直橫向與窄視窗響應式（斷點 1180 px，確保中央 3D 畫面不被左右面板擠壓） */
+    @media (max-width: 1180px) {
       .desktop-only {
         display: none !important;
       }
@@ -901,13 +926,14 @@
       }
 
       .brand-title {
-        font-size: 13.5px;
+        font-size: calc(13px * var(--ui-scale));
+        max-width: 138px;
       }
 
       .left-panel, .right-panel {
-        top: calc(var(--topbar-h) + 6px);
-        bottom: 148px;
-        width: min(320px, calc(100vw - 20px));
+        top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 6px);
+        bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+        width: min(400px, 88vw);
         transform: translateX(-120%);
         transition: transform 0.22s ease;
         z-index: 35;
@@ -923,32 +949,83 @@
 
       .floating-inset {
         left: 10px;
-        bottom: 148px;
-        max-width: 175px;
-        padding: 6px 8px;
+        bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+        max-width: 195px;
+        padding: 7px 9px;
       }
 
       .pan-pad {
         right: 10px;
-        bottom: 148px;
-        width: 170px;
-        padding: 6px 8px;
+        bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+        width: 184px;
+        padding: 7px 9px;
       }
 
       .bottom-dock {
         left: 8px;
         right: 8px;
-        bottom: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom, 0px));
         grid-template-columns: 1fr;
         gap: 8px;
-        padding: 8px 10px;
-        max-height: 134px;
+        padding: 24px 12px 10px;
+        max-height: 148px;
         overflow-y: auto;
       }
 
       .slider-group {
-        min-width: 140px;
+        min-width: 150px;
       }
+    }
+
+    /* 手機與 iPad 觸控裝置人體工學強化（放大點擊目標與滑桿拉把，防止誤觸） */
+    @media (pointer: coarse) {
+      .btn, .seg-btn {
+        min-height: 36px;
+        padding: 7px 12px;
+      }
+
+      .chapter-btn {
+        min-height: 40px;
+        padding: 9px 11px;
+      }
+
+      .struct-chip {
+        min-height: 34px;
+        padding: 6px 12px;
+      }
+
+      input[type="range"] {
+        height: 26px;
+      }
+    }
+
+    /* PWA 安裝到手機桌面引導視窗 */
+    .pwa-modal-card {
+      width: min(560px, 94vw);
+      max-height: 88vh;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+      padding: 20px 22px;
+      overflow-y: auto;
+    }
+
+    .pwa-modal-card h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .pwa-modal-card ol {
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 12px;
     }
 
     /* 四向選單平滑收合與邊緣展開按鈕（桌面與行動裝置通用） */
@@ -1102,7 +1179,7 @@
       overflow: visible;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1180px) {
       .bottom-dock {
         overflow-y: auto;
         padding-top: 24px;
@@ -1216,17 +1293,17 @@
       color: var(--text-sub);
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1180px) {
       .quiz-demo-banner {
         width: calc(100vw - 24px) !important;
         min-width: 0;
-        top: 56px;
-        max-height: 210px;
+        top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 6px);
+        max-height: 230px;
       }
     }
   </style>
 </head>
-<body>
+<body class="uisize-lg">
   <div id="canvas-container" aria-label="眼球解剖生理學 3D 互動畫布"></div>
   <div id="labels-layer" aria-hidden="true">
     <svg id="label-leaders" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;"></svg>
@@ -1265,8 +1342,19 @@
       <button id="btn-audit" class="btn warn" type="button">待確認清單 (0)</button>
       <button id="btn-drag-mode" class="btn" type="button">拖曳：旋轉</button>
       <button id="btn-anim" class="btn active-toggle" type="button" title="開啟或暫停全部 3D 生理流動與神經傳導動畫">動畫：開</button>
-      <button id="btn-labels" class="btn active-toggle" type="button" title="切換：點選單一物件顯示 / 全部顯示 / 完全關閉">標籤：點選顯示</button>
+      <div id="label-mode-group" class="seg-group" role="group" aria-label="3D 標籤顯示模式" style="padding:2px;background:rgba(15,23,42,0.06);border-radius:9px;">
+        <button type="button" class="seg-btn active" data-lmode="pick" title="點選 3D 單一構造才顯示名稱">標籤：點選</button>
+        <button type="button" class="seg-btn" data-lmode="all" title="立即顯示當前分鏡全部構造標籤">全部</button>
+        <button type="button" class="seg-btn" data-lmode="off" title="完全隱藏全部標籤與引導線">關閉</button>
+      </div>
       <button id="btn-reset" class="btn" type="button">重設視角</button>
+      <div id="ui-size-group" class="seg-group" role="group" aria-label="全站介面字級" style="padding:2px;background:rgba(15,23,42,0.06);border-radius:9px;flex-shrink:0;">
+        <button type="button" class="seg-btn" data-uisize="md" title="標準介面字體">字：中</button>
+        <button type="button" class="seg-btn active" data-uisize="lg" title="大字體友善閱讀（預設）">大</button>
+        <button type="button" class="seg-btn" data-uisize="xl" title="特大字體（適合 iPad／手機）">特大</button>
+      </div>
+      <button id="btn-fullscreen" class="btn" type="button" title="切換瀏覽器全螢幕檢視（ESC 退出）">全螢幕</button>
+      <button id="btn-install-pwa" class="btn" type="button" title="安裝為手機／iPad 桌面全螢幕獨立應用程式">安裝 App</button>
       <button id="btn-hide-all" class="btn" type="button" title="將上下左右選單全部收合以完整看圖">全收合看圖</button>
       <button id="btn-collapse-top" class="btn" type="button" title="向上收合頂部選單">收上</button>
     </div>
@@ -1362,11 +1450,31 @@
             <button type="button" class="seg-btn" data-qsize="xl">特大</button>
           </div>
           <span id="quiz-score-badge" class="scene-pill" style="font-size:13px;">已答 0 題</span>
+          <button id="btn-quiz-fullscreen" class="btn" type="button" title="切換全螢幕閱讀題庫">全螢幕</button>
           <button id="btn-reset-quiz" class="btn" type="button">清空作答紀錄</button>
           <button id="btn-close-quiz" class="btn" type="button">關閉</button>
         </div>
       </div>
       <div id="quiz-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PWA 安裝到手機／iPad 桌面引導與環境診斷視窗（比照視網膜調光 3D 規格） -->
+  <div id="pwa-install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-title">
+    <div class="pwa-modal-card">
+      <h3 id="pwa-title">安裝「眼球解剖 3D」至手機／iPad 桌面（全螢幕 App）</h3>
+      <div id="pwa-diag-box" style="background:#f8fafc;border:1px solid rgba(15,23,42,0.12);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13px;line-height:1.7;color:#1e293b;">
+        正在檢測全螢幕安裝條件...
+      </div>
+      <ol>
+        <li><strong>Android（請用正式 Chrome 開啟，勿用 LINE 內建瀏覽器）</strong>：點擊下方「立即安裝全螢幕 App」，或於右上角選單點「<strong>安裝應用程式</strong>」（若出現兩個選項，請選「<strong>安裝</strong>」，勿選「建立捷徑」）。</li>
+        <li><strong>iPhone ／ iPad（請用 Safari 開啟）</strong>：點擊工具列「<strong>分享</strong>」按鈕 → 選擇「<strong>加入主畫面</strong>」→ 點擊「<strong>新增</strong>」，從桌面開啟即為無網址列全螢幕獨立 App。</li>
+      </ol>
+      <p style="font-size:12.5px;color:#64748b;line-height:1.6;">部署提醒：請將 <code>index.html</code>、<code>manifest.json</code>、<code>sw.js</code>、<code>icon-192.png</code>、<code>icon-512.png</code> 以及 <code>quiz_bank.js</code>、<code>quiz_explanations.js</code>、<code>quiz_exp_111.js</code> 至 <code>quiz_exp_114.js</code> 放於同一資料夾一併上傳至 GitHub Pages 或 Netlify（HTTPS 網址），即可於手機安裝並支援離線刷題。</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <button id="btn-trigger-native-install" class="btn primary" type="button" style="display:none;">立即安裝全螢幕 App</button>
+        <button id="btn-close-pwa-modal" class="btn" type="button">我知道了</button>
+      </div>
     </div>
   </div>
 
@@ -3514,18 +3622,198 @@
         new THREE.Vector3(1.9, -12.60, 5.65), new THREE.Vector3(4.3, -8.75, 9.85), new THREE.Vector3(5.7, -4.60, 11.55)
       ], { steps: 42, wStart: 1.35, wMid: 2.35, wEnd: 3.45, hStart: 0.62, hMid: 0.82, hEnd: 0.34, upHintFn: (p) => p.clone().normalize() }));
 
-      // --- 5.8 精細眼球附屬器與淚液系統（半透明生物眼瞼、分葉主淚腺、淚囊與鼻淚管）---
+      // --- 5.8 精細眼球附屬器、眼瞼五大腺體與淚液系統（半透明眼瞼、麥氏腺、蔡氏腺、Moll 氏腺、外分泌汗腺、副淚腺、主淚腺與鼻淚管）---
       const lidMat = new THREE.MeshPhysicalMaterial({
-        color: 0xf0c4b0, transparent: true, opacity: 0.56, roughness: 0.48, clearcoat: 0.35, side: THREE.DoubleSide
+        color: 0xf0c4b0, transparent: true, opacity: 0.30, roughness: 0.48, clearcoat: 0.30, depthWrite: false, side: THREE.DoubleSide
       });
-      const uLid = new THREE.Mesh(new THREE.SphereGeometry(14.1, 40, 24, -Math.PI * 0.42, Math.PI * 0.84, 0.14, Math.PI * 0.34), lidMat);
-      uLid.rotation.y = -Math.PI / 2;
-      registerClickable(uLid, 'adx_eyelid', 'scene3', '上眼瞼與瞼板腺');
+      const lidPt = (phi, theta, r = 14.0) => new THREE.Vector3(
+        -r * Math.cos(phi) * Math.sin(theta),
+        r * Math.cos(theta),
+        r * Math.sin(phi) * Math.sin(theta)
+      );
+      // 上下眼瞼正對角膜前方（-X 軸），半透明呈現內部瞼板與五大腺管解剖層次
+      const uLid = new THREE.Mesh(new THREE.SphereGeometry(14.12, 40, 24, -Math.PI * 0.40, Math.PI * 0.80, 0.14 * Math.PI, 0.30 * Math.PI), lidMat);
+      registerClickable(uLid, 'adx_eyelid', 'scene3', '上眼瞼（半透明皮膚與瞼板）', '', [-11.5, 9.2, 0]);
       gAdnexa.add(uLid);
-      const lLid = new THREE.Mesh(new THREE.SphereGeometry(14.0, 40, 24, -Math.PI * 0.42, Math.PI * 0.84, Math.PI * 0.58, Math.PI * 0.28), lidMat.clone());
-      lLid.rotation.y = -Math.PI / 2;
-      registerClickable(lLid, 'adx_eyelid', 'scene3', null, '', null, '下眼瞼與瞼板腺（CN V2 感覺）');
+      const lLid = new THREE.Mesh(new THREE.SphereGeometry(14.06, 40, 24, -Math.PI * 0.40, Math.PI * 0.80, 0.56 * Math.PI, 0.28 * Math.PI), lidMat.clone());
+      registerClickable(lLid, 'adx_eyelid', 'scene3', null, '', null, '下眼瞼（半透明皮膚與瞼板｜CN V2 感覺）');
       gAdnexa.add(lLid);
+
+      // 眼瞼腺體與睫毛毛囊群組（依解剖層次：後層瞼板麥氏腺 → 前緣睫毛＋蔡氏腺＋Moll 氏腺 → 淺層皮膚外分泌汗腺 → 上穹窿副淚腺）
+      s3Refs.lipidParticles = [];
+      const meibomianMatBase = new THREE.MeshPhysicalMaterial({ color: 0xeab308, roughness: 0.28, clearcoat: 0.72 });
+      const zeisMatBase = new THREE.MeshPhysicalMaterial({ color: 0xf97316, roughness: 0.32, clearcoat: 0.65 });
+      const mollMatBase = new THREE.MeshPhysicalMaterial({ color: 0x10b981, roughness: 0.28, clearcoat: 0.70 });
+      const eccrineMatBase = new THREE.MeshPhysicalMaterial({ color: 0x8b5cf6, roughness: 0.32, clearcoat: 0.65 });
+      const accLacMatBase = new THREE.MeshPhysicalMaterial({ color: 0x0ea5e9, roughness: 0.25, clearcoat: 0.78 });
+      const lashMat = new THREE.MeshStandardMaterial({ color: 0x3b2417, roughness: 0.55 });
+
+      // 1. 麥氏腺（Meibomian glands / 瞼板腺：垂直埋於瞼板內，不附著於睫毛毛囊，上眼瞼較長 11 條、下眼瞼較短 9 條）
+      for (let i = 0; i < 11; i++) {
+        const phi = (-0.30 + (i / 10) * 0.60) * Math.PI;
+        const pts = [
+          lidPt(phi, 0.25 * Math.PI, 13.78),
+          lidPt(phi, 0.34 * Math.PI, 13.78),
+          lidPt(phi, 0.435 * Math.PI, 13.84)
+        ];
+        const duct = createCurveTube(pts, 0.22, 0xeab308, 0.96, 18);
+        const isMid = i === 5;
+        registerClickable(
+          duct, 'adx_eyelid', 'scene3',
+          isMid ? '麥氏腺（瞼板內皮脂腺｜不附著毛囊）' : null,
+          'accent-gold', null,
+          '麥氏腺（Meibomian gland｜上瞼板內皮脂腺，不附著睫毛毛囊，分泌淚膜脂質層）'
+        );
+        gAdnexa.add(duct);
+        // 附著小腺泡顆粒呈現葡萄串狀瞼板腺管
+        [0.27, 0.32, 0.37].forEach((thF, ai) => {
+          const ac = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), meibomianMatBase.clone());
+          ac.position.copy(lidPt(phi + (ai % 2 === 0 ? 0.012 : -0.012), thF * Math.PI, 13.76));
+          gAdnexa.add(ac);
+        });
+        if (i % 2 === 0) {
+          const lipCurve = new THREE.CatmullRomCurve3([
+            lidPt(phi, 0.435 * Math.PI, 13.84),
+            lidPt(phi, 0.465 * Math.PI, 13.68),
+            lidPt(phi, 0.50 * Math.PI, 13.45)
+          ]);
+          const lDrop = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          gAdnexa.add(lDrop);
+          s3Refs.lipidParticles.push({ mesh: lDrop, curve: lipCurve, t: (i / 11) });
+        }
+      }
+      for (let i = 0; i < 9; i++) {
+        const phi = (-0.28 + (i / 8) * 0.56) * Math.PI;
+        const pts = [
+          lidPt(phi, 0.70 * Math.PI, 13.74),
+          lidPt(phi, 0.63 * Math.PI, 13.76),
+          lidPt(phi, 0.568 * Math.PI, 13.82)
+        ];
+        const duct = createCurveTube(pts, 0.20, 0xeab308, 0.96, 16);
+        registerClickable(
+          duct, 'adx_eyelid', 'scene3', null, 'accent-gold', null,
+          '麥氏腺（Meibomian gland｜下瞼板內皮脂腺，較上瞼短，分泌淚膜脂質層）'
+        );
+        gAdnexa.add(duct);
+        if (i % 2 === 0) {
+          const lipCurve = new THREE.CatmullRomCurve3([
+            lidPt(phi, 0.568 * Math.PI, 13.82),
+            lidPt(phi, 0.535 * Math.PI, 13.65),
+            lidPt(phi, 0.50 * Math.PI, 13.45)
+          ]);
+          const lDrop = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          gAdnexa.add(lDrop);
+          s3Refs.lipidParticles.push({ mesh: lDrop, curve: lipCurve, t: (i / 9) });
+        }
+      }
+
+      // 2. 上下眼瞼前緣睫毛與毛囊 ＋ 3. 蔡氏腺（Zeis｜毛囊旁皮脂腺）＋ 4. Moll 氏腺（頂漿汗腺，下眼瞼分布較多）
+      for (let i = 0; i < 11; i++) {
+        const phi = (-0.30 + (i / 10) * 0.60) * Math.PI;
+        // 上睫毛
+        const uRoot = lidPt(phi, 0.432 * Math.PI, 14.08);
+        const uMid = lidPt(phi, 0.442 * Math.PI, 15.10);
+        const uTip = lidPt(phi, 0.412 * Math.PI, 16.05);
+        const uLash = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([uRoot, uMid, uTip]), 12, 0.065, 6, false), lashMat);
+        gAdnexa.add(uLash);
+        // 蔡氏腺（上眼瞼，直接附著於睫毛毛囊基部）
+        if (i % 2 === 1) {
+          const zeis = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 12), zeisMatBase.clone());
+          zeis.scale.set(0.95, 1.25, 0.95);
+          zeis.position.copy(lidPt(phi + 0.015, 0.422 * Math.PI, 14.04));
+          registerClickable(
+            zeis, 'adx_eyelid', 'scene3',
+            i === 3 ? '蔡氏腺（Zeis｜毛囊旁皮脂腺）' : null,
+            'accent-red', null,
+            '蔡氏腺（Glands of Zeis｜附著於睫毛毛囊之皮脂腺，非汗腺；發炎致外麥粒腫）'
+          );
+          gAdnexa.add(zeis);
+        }
+        // Moll 氏腺（上眼瞼 5 條，明顯少於下眼瞼 9 條）
+        if (i % 2 === 0 && i > 0 && i < 10) {
+          const mollPts = [
+            lidPt(phi - 0.014, 0.388 * Math.PI, 14.04),
+            lidPt(phi - 0.022, 0.408 * Math.PI, 14.08),
+            lidPt(phi - 0.010, 0.432 * Math.PI, 14.08)
+          ];
+          const moll = createCurveTube(mollPts, 0.16, 0x10b981, 0.96, 14);
+          registerClickable(
+            moll, 'adx_eyelid', 'scene3', null, 'accent-cyan', null,
+            'Moll 氏腺（Glands of Moll｜頂漿分泌汗腺，開口於睫毛毛囊旁，分布於下眼瞼較多）'
+          );
+          gAdnexa.add(moll);
+        }
+      }
+
+      for (let i = 0; i < 9; i++) {
+        const phi = (-0.28 + (i / 8) * 0.56) * Math.PI;
+        // 下睫毛
+        const lRoot = lidPt(phi, 0.570 * Math.PI, 14.04);
+        const lMid = lidPt(phi, 0.566 * Math.PI, 14.85);
+        const lTip = lidPt(phi, 0.592 * Math.PI, 15.55);
+        const lLash = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([lRoot, lMid, lTip]), 12, 0.055, 6, false), lashMat);
+        gAdnexa.add(lLash);
+        // 蔡氏腺（下眼瞼毛囊旁）
+        if (i % 2 === 0) {
+          const zeisL = new THREE.Mesh(new THREE.SphereGeometry(0.30, 14, 12), zeisMatBase.clone());
+          zeisL.position.copy(lidPt(phi + 0.015, 0.580 * Math.PI, 14.02));
+          registerClickable(
+            zeisL, 'adx_eyelid', 'scene3', null, 'accent-red', null,
+            '蔡氏腺（Glands of Zeis｜下眼瞼睫毛毛囊旁皮脂腺，非汗腺）'
+          );
+          gAdnexa.add(zeisL);
+        }
+        // Moll 氏腺（下眼瞼 9 條，視覺明顯多於上眼瞼，直接對應 115 年第 5 題正解！）
+        const mollLPts = [
+          lidPt(phi - 0.012, 0.622 * Math.PI, 14.02),
+          lidPt(phi - 0.024, 0.596 * Math.PI, 14.08),
+          lidPt(phi - 0.008, 0.570 * Math.PI, 14.05)
+        ];
+        const mollL = createCurveTube(mollLPts, 0.17, 0x10b981, 0.96, 14);
+        registerClickable(
+          mollL, 'adx_eyelid', 'scene3',
+          i === 4 ? 'Moll 氏腺（頂漿汗腺｜下眼瞼較多）' : null,
+          'accent-cyan', null,
+          'Moll 氏腺（Glands of Moll｜頂漿分泌汗腺，分布於下眼瞼較多，開口於睫毛毛囊旁）'
+        );
+        gAdnexa.add(mollL);
+      }
+
+      // 5. 外分泌汗腺（Eccrine sweat glands｜紫羅蘭色，同時分布於上下眼瞼皮膚層，非僅限下眼瞼）
+      [-0.24, -0.12, 0.0, 0.12, 0.24].forEach((pF, idx) => {
+        const phi = pF * Math.PI;
+        const eccU = new THREE.Mesh(new THREE.TorusKnotGeometry(0.24, 0.08, 28, 8, 2, 3), eccrineMatBase.clone());
+        eccU.position.copy(lidPt(phi, 0.22 * Math.PI, 14.24));
+        registerClickable(
+          eccU, 'adx_eyelid', 'scene3',
+          idx === 3 ? '外分泌汗腺（上下眼瞼皮膚皆有）' : null,
+          '', null,
+          '外分泌汗腺（Eccrine sweat gland｜分布於上下眼瞼皮膚真皮層，非僅下眼瞼）'
+        );
+        gAdnexa.add(eccU);
+
+        const eccL = new THREE.Mesh(new THREE.TorusKnotGeometry(0.24, 0.08, 28, 8, 2, 3), eccrineMatBase.clone());
+        eccL.position.copy(lidPt(phi, 0.74 * Math.PI, 14.18));
+        registerClickable(
+          eccL, 'adx_eyelid', 'scene3', null, '', null,
+          '外分泌汗腺（Eccrine sweat gland｜下眼瞼皮膚層，上下眼瞼皆有分布）'
+        );
+        gAdnexa.add(eccL);
+      });
+
+      // 6. 副淚腺（Krause 氏腺與 Wolfring 氏腺｜位於上結膜穹窿與上瞼板上緣，分泌基礎淚液水液層）
+      [-0.20, -0.08, 0.06, 0.18].forEach((pF, idx) => {
+        const acc = new THREE.Mesh(new THREE.SphereGeometry(0.38, 14, 12), accLacMatBase.clone());
+        acc.scale.set(1.1, 0.75, 1.1);
+        acc.position.copy(lidPt(pF * Math.PI, 0.19 * Math.PI, 13.72));
+        registerClickable(
+          acc, 'adx_lacrimal_gland', 'scene3',
+          idx === 1 ? '副淚腺（Krause／Wolfring｜水液層）' : null,
+          'accent-cyan', null,
+          '副淚腺（Krause 氏腺與 Wolfring 氏腺｜分泌基礎淚液水液層）'
+        );
+        gAdnexa.add(acc);
+      });
 
       // 分葉狀主淚腺（眶外上方）
       const lacGlandGrp = new THREE.Group();
@@ -4861,9 +5149,9 @@
       scroll.innerHTML =
         '<div class="info-card"><div class="info-section-title">' + ch.num + '、' + ch.title + '（點選 3D 單一物件或下方標籤切換）</div>' +
         pickedBanner +
-        '<p style="font-size:12px;color:#475569;margin-bottom:8px;">' + ch.overview + '</p><div class="struct-chips">' + chipsHtml + '</div></div>' +
+        '<p style="font-size:calc(12.5px * var(--ui-scale));color:#475569;margin-bottom:8px;line-height:1.6;">' + ch.overview + '</p><div class="struct-chips">' + chipsHtml + '</div></div>' +
         '<div class="info-card"><h3>' + activeStruct.name + '</h3><div class="info-en">' + activeStruct.en + '</div>' +
-        '<p style="font-size:12px;color:#475569;margin-bottom:8px;"><strong>解剖位置：</strong>' + activeStruct.location + '</p>' +
+        '<p style="font-size:calc(12.5px * var(--ui-scale));color:#475569;margin-bottom:8px;line-height:1.6;"><strong>解剖位置：</strong>' + activeStruct.location + '</p>' +
         '<div class="info-section-title">國考高頻生理與臨床考點</div><ul class="exam-list">' + pointsHtml + '</ul></div>' +
         '<div class="info-card"><div class="info-section-title">公式與權威數值來源</div>' + formulasHtml + '</div>';
 
@@ -4912,8 +5200,12 @@
         });
       } else if (ch.id === 'ch03') {
         area.innerHTML = makeSegs('ch03Mode', [{ val: 'basal', label: '基礎淚液分泌' }, { val: 'pump', label: '瞬目淚泵抽吸' }, { val: 'blocked', label: '鼻淚管阻塞滯留' }], p.ch03Mode) +
-          makeSlider('ch03Rate', '淚液分泌流速', 0.2, 2.0, 0.1, p.ch03Rate.toFixed(1), 'x');
+          makeSlider('ch03Rate', '淚液分泌流速', 0.2, 2.0, 0.1, p.ch03Rate.toFixed(1), 'x') +
+          '<button id="btn-ch03-glands" class="btn primary" type="button">眼瞼腺體特寫（麥氏／蔡氏／Moll／汗腺）</button>';
         document.getElementById('ctrl-ch03Rate').addEventListener('input', (e) => { p.ch03Rate = Number(e.target.value); document.getElementById('val-ch03Rate').textContent = p.ch03Rate.toFixed(1) + 'x'; updateSimulation(); });
+        document.getElementById('btn-ch03-glands').addEventListener('click', () => {
+          moveCamera([-30, 1.5, 9], [-12.5, 0, 0]);
+        });
       } else if (ch.id === 'ch04') {
         area.innerHTML = makeSlider('ch04Yaw', '水平凝視（內轉 - / 外展 +）', -35, 35, 1, p.ch04Yaw, '°') +
           makeSlider('ch04Pitch', '垂直凝視（下轉 - / 上轉 +）', -30, 30, 1, p.ch04Pitch, '°') +
@@ -5147,22 +5439,31 @@
     const tmpQuat = new THREE.Quaternion();
     const nudgeCandidates = [
       [0, 0], [0, -34], [0, 34], [0, -68], [0, 68],
-      [-56, -34], [56, -34], [-56, 34], [56, 34],
-      [0, -102], [0, 102], [-96, 0], [96, 0],
-      [-96, -68], [96, -68], [-96, 68], [96, 68],
-      [0, -136], [0, 136]
+      [-70, -34], [70, -34], [-70, 34], [70, 34],
+      [0, -102], [0, 102], [-115, 0], [115, 0],
+      [-115, -68], [115, -68], [-115, 68], [115, 68],
+      [0, -136], [0, 136], [-150, -34], [150, -34], [-150, 34], [150, 34],
+      [-150, -102], [150, -102], [-150, 102], [150, 102],
+      [0, -172], [0, 172], [-195, 0], [195, 0],
+      [-195, -68], [195, -68], [-195, 68], [195, 68],
+      [-195, -136], [195, -136], [-195, 136], [195, 136],
+      [0, -210], [0, 210], [-240, -34], [240, -34], [-240, 34], [240, 34]
     ];
 
     function update3DLabels() {
       const ch = getChapter(state.chapterId);
       const w = window.innerWidth, h = window.innerHeight;
       const bodyCls = document.body.classList;
-      const leftVisible = w > 900 ? !bodyCls.contains('hide-left') : leftPanel.classList.contains('drawer-open');
-      const rightVisible = w > 900 ? !bodyCls.contains('hide-right') : rightPanel.classList.contains('drawer-open');
+      const leftVisible = w > 1180 ? !bodyCls.contains('hide-left') : leftPanel.classList.contains('drawer-open');
+      const rightVisible = w > 1180 ? !bodyCls.contains('hide-right') : rightPanel.classList.contains('drawer-open');
       const topVisible = !bodyCls.contains('hide-top');
       const bottomVisible = !bodyCls.contains('hide-bottom');
-      const padLeft = leftVisible && w > 900 ? 286 : 16;
-      const padRight = rightVisible && w > 900 ? w - 366 : w - 16;
+      let padLeft = leftVisible && w > 1180 ? 290 : 16;
+      let padRight = rightVisible && w > 1180 ? w - 384 : w - 16;
+      if (padRight - padLeft < 320) {
+        padLeft = Math.max(16, padLeft - 60);
+        padRight = Math.min(w - 16, padRight + 60);
+      }
       const padTop = topVisible ? 62 : 16;
       const padBottom = bottomVisible ? h - 134 : h - 18;
 
@@ -5172,6 +5473,7 @@
         if (id === 'floating-inset' && bodyCls.contains('zen-mode')) return;
         const boxEl = document.getElementById(id);
         if (!boxEl) return;
+        if (id === 'quiz-demo-banner' && !boxEl.classList.contains('open')) return;
         const ir = boxEl.getBoundingClientRect();
         if (ir.width > 0 && ir.height > 0) {
           occupied.push({ x1: ir.left - 8, x2: ir.right + 8, y1: ir.top - 8, y2: ir.bottom + 8 });
@@ -5352,14 +5654,14 @@
       }
     }
     document.getElementById('btn-close-left').addEventListener('click', () => {
-      if (window.innerWidth <= 900) {
+      if (window.innerWidth <= 1180) {
         leftPanel.classList.remove('drawer-open');
       } else {
         document.body.classList.add('hide-left');
       }
     });
     document.getElementById('btn-close-right').addEventListener('click', () => {
-      if (window.innerWidth <= 900) {
+      if (window.innerWidth <= 1180) {
         rightPanel.classList.remove('drawer-open');
       } else {
         document.body.classList.add('hide-right');
@@ -5372,12 +5674,12 @@
     document.getElementById('tab-bottom').addEventListener('click', () => { document.body.classList.remove('hide-bottom'); syncZenState(); });
     document.getElementById('tab-left').addEventListener('click', () => {
       document.body.classList.remove('hide-left');
-      if (window.innerWidth <= 900) leftPanel.classList.add('drawer-open');
+      if (window.innerWidth <= 1180) leftPanel.classList.add('drawer-open');
       syncZenState();
     });
     document.getElementById('tab-right').addEventListener('click', () => {
       document.body.classList.remove('hide-right');
-      if (window.innerWidth <= 900) rightPanel.classList.add('drawer-open');
+      if (window.innerWidth <= 1180) rightPanel.classList.add('drawer-open');
       syncZenState();
     });
 
@@ -5397,13 +5699,16 @@
       if (pad) pad.classList.remove('collapsed');
       if (padBtn) padBtn.textContent = '收合';
     });
-    document.getElementById('btn-labels').addEventListener('click', (e) => {
-      const order = ['pick', 'all', 'off'];
-      const next = order[(order.indexOf(state.labelMode) + 1) % order.length];
-      state.labelMode = next;
-      const textMap = { pick: '標籤：點選顯示', all: '標籤：全部顯示', off: '標籤：完全關閉' };
-      e.target.textContent = textMap[next];
-      e.target.classList.toggle('active-toggle', next !== 'off');
+    function setLabelMode(mode) {
+      state.labelMode = (mode === 'all' || mode === 'off') ? mode : 'pick';
+      document.querySelectorAll('#label-mode-group button[data-lmode]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.lmode === state.labelMode);
+      });
+      // 立即同步重繪 3D 標籤與引導線，切換當下即刻反映於畫布
+      update3DLabels();
+    }
+    document.querySelectorAll('#label-mode-group button[data-lmode]').forEach((b) => {
+      b.addEventListener('click', () => setLabelMode(b.dataset.lmode));
     });
     document.getElementById('btn-anim').addEventListener('click', (e) => {
       state.animEnabled = !state.animEnabled;
@@ -5815,6 +6120,11 @@
       document.getElementById('quiz-score-badge').textContent =
         '累計已答 ' + totalAns + ' / ' + ALL_QUIZ.length + '（正確率 ' + (totalAns ? Math.round((totalCorrect / totalAns) * 100) : 0) + '%｜錯題 ' + qStore.wrongs.size + '）';
 
+      const optExCnt = EXAMS_LIST.filter((e) => e.role === 'optometrist').length;
+      const tecExCnt = EXAMS_LIST.filter((e) => e.role === 'technician').length;
+      const optQCnt = ALL_QUIZ.filter((q) => q.role === 'optometrist' && !q.isClassic).length;
+      const tecQCnt = ALL_QUIZ.filter((q) => q.role === 'technician').length;
+      const clsQCnt = ALL_QUIZ.filter((q) => q.isClassic).length;
       const body = document.getElementById('quiz-body');
       const tabBar =
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
@@ -5823,7 +6133,7 @@
             '<button type="button" class="seg-btn' + (qUi.tab === 'mock' ? ' active' : '') + '" data-qtab="mock">50 題國考模擬考</button>' +
             '<button type="button" class="seg-btn' + (qUi.tab === 'review' ? ' active' : '') + '" data-qtab="review">錯題本（' + qStore.wrongs.size + '）＆收藏（' + qStore.bookmarks.size + '）</button>' +
           '</div>' +
-          '<span style="font-size:11.5px;color:#475569;">涵蓋驗光師 11 場（550 題）＋ 驗光生 9 場（450 題）＋ 經典／特考 20 題</span>' +
+          '<span style="font-size:var(--q-meta);color:#475569;">涵蓋驗光師 ' + optExCnt + ' 場（' + optQCnt + ' 題）＋ 驗光生 ' + tecExCnt + ' 場（' + tecQCnt + ' 題）＋ 經典／特考 ' + clsQCnt + ' 題</span>' +
         '</div>';
 
       let contentHtml = '';
@@ -5838,9 +6148,14 @@
         const pageItems = filtered.slice(startIdx, startIdx + qUi.pageSize);
 
         const years = ['115', '114', '113', '112', '111', '110', '109', '108', '107', '106'];
-        const yearOpts = '<option value="all">全部年度</option>' +
-          years.map((y) => '<option value="' + y + '"' + (qUi.year === y ? ' selected' : '') + '>' + y + ' 年</option>').join('') +
-          '<option value="classic"' + (qUi.year === 'classic' ? ' selected' : '') + '>特考／經典題</option>';
+        const yearOpts = '<option value="all">全部年度（' + ALL_QUIZ.length + ' 題）</option>' +
+          years.map((y) => {
+            const yqs = ALL_QUIZ.filter((q) => !q.isClassic && q.year === y);
+            const expCnt = yqs.filter((q) => Boolean(q.explain)).length;
+            const statusTxt = expCnt === yqs.length && yqs.length > 0 ? '詳解完畢' : (expCnt > 0 ? '詳解 ' + expCnt + '/' + yqs.length : '原題＋正解，詳解待補');
+            return '<option value="' + y + '"' + (qUi.year === y ? ' selected' : '') + '>' + y + ' 年（' + yqs.length + ' 題｜' + statusTxt + '）</option>';
+          }).join('') +
+          '<option value="classic"' + (qUi.year === 'classic' ? ' selected' : '') + '>特考／經典題（' + ALL_QUIZ.filter((q) => q.isClassic).length + ' 題｜詳解完畢）</option>';
         const chOpts = '<option value="all">全部 12 章</option>' +
           DATA.chapters.map((c) => '<option value="' + c.id + '"' + (qUi.chapter === c.id ? ' selected' : '') + '>' + c.num + '、' + c.title + '</option>').join('');
 
@@ -5863,15 +6178,15 @@
             '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
               '<select id="q-sel-year" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(15,23,42,0.16);font-size:12px;font-family:inherit;background:#fff;">' + yearOpts + '</select>' +
               '<select id="q-sel-ch" style="padding:5px 8px;border-radius:8px;border:1px solid rgba(15,23,42,0.16);font-size:12px;font-family:inherit;background:#fff;">' + chOpts + '</select>' +
-              '<input id="q-inp-search" type="search" value="' + escapeHtml(qUi.search) + '" placeholder="搜尋關鍵字（例：眼動脈、光反射、115、驗光所）" style="flex:1;min-width:200px;padding:5px 10px;border-radius:8px;border:1px solid rgba(15,23,42,0.16);font-size:12px;font-family:inherit;"/>' +
-              '<span style="font-size:12px;font-weight:700;color:#0369a1;">符合 ' + filtered.length + ' 題</span>' +
+              '<input id="q-inp-search" type="search" value="' + escapeHtml(qUi.search) + '" placeholder="搜尋關鍵字（支援中文輸入，例：眼動脈、光反射、115）" style="flex:1;min-width:220px;padding:5px 10px;border-radius:8px;border:1px solid rgba(15,23,42,0.16);font-size:12px;font-family:inherit;"/>' +
+              '<span id="q-match-count" style="font-size:var(--q-meta);font-weight:800;color:#0369a1;">符合 ' + filtered.length + ' 題</span>' +
             '</div>' +
           '</div>';
 
         const pagerHtml =
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;">' +
             '<button type="button" class="btn" data-qpage="' + (qUi.page - 1) + '"' + (qUi.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
-            '<span style="font-size:12px;font-weight:700;color:#334155;">第 ' + qUi.page + ' / ' + totalPages + ' 頁（顯示第 ' + (filtered.length ? startIdx + 1 : 0) + ' 至 ' + Math.min(startIdx + qUi.pageSize, filtered.length) + ' 題）</span>' +
+            '<span style="font-size:var(--q-meta);font-weight:700;color:#334155;">第 ' + qUi.page + ' / ' + totalPages + ' 頁（顯示第 ' + (filtered.length ? startIdx + 1 : 0) + ' 至 ' + Math.min(startIdx + qUi.pageSize, filtered.length) + ' 題）</span>' +
             '<button type="button" class="btn" data-qpage="' + (qUi.page + 1) + '"' + (qUi.page >= totalPages ? ' disabled' : '') + '>下一頁</button>' +
           '</div>';
 
@@ -5879,7 +6194,7 @@
           ? pageItems.map((q, idx) => renderQuestionCard(q, startIdx + idx + 1, qStore.answers, true, false)).join('')
           : '<div class="info-card" style="text-align:center;color:#64748b;">無符合條件之試題，請放寬篩選條件或清空搜尋詞。</div>';
 
-        contentHtml = filterBox + pagerHtml + cardsHtml + (filtered.length > qUi.pageSize ? pagerHtml : '');
+        contentHtml = filterBox + '<div id="q-practice-results" style="display:flex;flex-direction:column;gap:14px;">' + pagerHtml + cardsHtml + (filtered.length > qUi.pageSize ? pagerHtml : '') + '</div>';
       } else if (qUi.tab === 'mock') {
         if (!qUi.mockIds.length) startMockExam(qUi.mockSource);
         const mockQs = qUi.mockIds.map((id) => QUIZ_BY_ID.get(id)).filter(Boolean);
@@ -5941,25 +6256,114 @@
 
       body.innerHTML = tabBar + contentHtml;
 
+      // 僅局部重繪練習結果與分頁（不動 #q-inp-search 節點，徹底解決中文注音／倉頡 IME 組字中斷問題）
+      function bindCardButtons(rootEl, ctxList) {
+        rootEl.querySelectorAll('button[data-qpage]').forEach((b) => b.addEventListener('click', () => {
+          qUi.page = Number(b.dataset.qpage);
+          refreshPracticeResultsOnly();
+          body.scrollTop = 0;
+        }));
+        rootEl.querySelectorAll('button[data-qid]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const qid = b.dataset.qid;
+            const oi = Number(b.dataset.oi);
+            const q = QUIZ_BY_ID.get(qid);
+            if (!q) return;
+            if (qUi.tab === 'mock') {
+              if (qUi.mockSubmitted) return;
+              qUi.mockAnswers[qid] = oi;
+              renderQuizModal();
+            } else {
+              qStore.answers[qid] = oi;
+              if (!isQuestionCorrect(q, oi)) qStore.wrongs.add(qid);
+              persistQuizStore();
+              if (qUi.tab === 'practice') refreshPracticeResultsOnly();
+              else renderQuizModal();
+            }
+          });
+        });
+        rootEl.querySelectorAll('button[data-star-q]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const qid = b.dataset.starQ;
+            if (qStore.bookmarks.has(qid)) qStore.bookmarks.delete(qid);
+            else qStore.bookmarks.add(qid);
+            persistQuizStore();
+            if (qUi.tab === 'practice') refreshPracticeResultsOnly();
+            else renderQuizModal();
+          });
+        });
+        rootEl.querySelectorAll('button[data-rmwrong-q]').forEach((b) => {
+          b.addEventListener('click', () => {
+            qStore.wrongs.delete(b.dataset.rmwrongQ);
+            persistQuizStore();
+            renderQuizModal();
+          });
+        });
+        rootEl.querySelectorAll('button[data-jump-q]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const q = QUIZ_BY_ID.get(b.dataset.jumpQ);
+            if (q) launchQuizAnimation(q, ctxList);
+          });
+        });
+      }
+
+      function refreshPracticeResultsOnly() {
+        const resEl = document.getElementById('q-practice-results');
+        if (!resEl) { renderQuizModal(); return; }
+        let tAns = 0, tCor = 0;
+        ALL_QUIZ.forEach((q) => {
+          if (qStore.answers[q.id] !== undefined) {
+            tAns++;
+            if (isQuestionCorrect(q, qStore.answers[q.id])) tCor++;
+          }
+        });
+        document.getElementById('quiz-score-badge').textContent =
+          '累計已答 ' + tAns + ' / ' + ALL_QUIZ.length + '（正確率 ' + (tAns ? Math.round((tCor / tAns) * 100) : 0) + '%｜錯題 ' + qStore.wrongs.size + '）';
+        const filtered = getFilteredPracticeList();
+        const cntEl = document.getElementById('q-match-count');
+        if (cntEl) cntEl.textContent = '符合 ' + filtered.length + ' 題';
+        const totalPages = Math.max(1, Math.ceil(filtered.length / qUi.pageSize));
+        qUi.page = clamp(qUi.page, 1, totalPages);
+        const startIdx = (qUi.page - 1) * qUi.pageSize;
+        const pageItems = filtered.slice(startIdx, startIdx + qUi.pageSize);
+        const pHtml =
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:8px 0;">' +
+            '<button type="button" class="btn" data-qpage="' + (qUi.page - 1) + '"' + (qUi.page <= 1 ? ' disabled' : '') + '>上一頁</button>' +
+            '<span style="font-size:var(--q-meta);font-weight:700;color:#334155;">第 ' + qUi.page + ' / ' + totalPages + ' 頁（顯示第 ' + (filtered.length ? startIdx + 1 : 0) + ' 至 ' + Math.min(startIdx + qUi.pageSize, filtered.length) + ' 題）</span>' +
+            '<button type="button" class="btn" data-qpage="' + (qUi.page + 1) + '"' + (qUi.page >= totalPages ? ' disabled' : '') + '>下一頁</button>' +
+          '</div>';
+        const cHtml = pageItems.length
+          ? pageItems.map((q, idx) => renderQuestionCard(q, startIdx + idx + 1, qStore.answers, true, false)).join('')
+          : '<div class="info-card" style="text-align:center;color:#64748b;">無符合條件之試題，請放寬篩選條件或清空搜尋詞。</div>';
+        resEl.innerHTML = pHtml + cHtml + (filtered.length > qUi.pageSize ? pHtml : '');
+        bindCardButtons(resEl, filtered);
+      }
+
       // 綁定分頁與篩選事件
       body.querySelectorAll('button[data-qtab]').forEach((b) => b.addEventListener('click', () => { qUi.tab = b.dataset.qtab; renderQuizModal(); }));
       body.querySelectorAll('button[data-qrole]').forEach((b) => b.addEventListener('click', () => { qUi.role = b.dataset.qrole; qUi.page = 1; renderQuizModal(); }));
       body.querySelectorAll('button[data-qdom]').forEach((b) => b.addEventListener('click', () => { qUi.domain = b.dataset.qdom; qUi.page = 1; renderQuizModal(); }));
       body.querySelectorAll('button[data-rsub]').forEach((b) => b.addEventListener('click', () => { qUi.reviewSub = b.dataset.rsub; renderQuizModal(); }));
-      body.querySelectorAll('button[data-qpage]').forEach((b) => b.addEventListener('click', () => { qUi.page = Number(b.dataset.qpage); renderQuizModal(); body.scrollTop = 0; }));
 
       const selYear = document.getElementById('q-sel-year');
-      if (selYear) selYear.addEventListener('change', (e) => { qUi.year = e.target.value; qUi.page = 1; renderQuizModal(); });
+      if (selYear) selYear.addEventListener('change', (e) => { qUi.year = e.target.value; qUi.page = 1; refreshPracticeResultsOnly(); });
       const selCh = document.getElementById('q-sel-ch');
-      if (selCh) selCh.addEventListener('change', (e) => { qUi.chapter = e.target.value; qUi.page = 1; renderQuizModal(); });
+      if (selCh) selCh.addEventListener('change', (e) => { qUi.chapter = e.target.value; qUi.page = 1; refreshPracticeResultsOnly(); });
       const inpSearch = document.getElementById('q-inp-search');
       if (inpSearch) {
-        inpSearch.addEventListener('input', (e) => {
+        let isComposingSearch = false;
+        inpSearch.addEventListener('compositionstart', () => { isComposingSearch = true; });
+        inpSearch.addEventListener('compositionend', (e) => {
+          isComposingSearch = false;
           qUi.search = e.target.value;
           qUi.page = 1;
-          renderQuizModal();
-          const refreshed = document.getElementById('q-inp-search');
-          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(refreshed.value.length, refreshed.value.length); }
+          refreshPracticeResultsOnly();
+        });
+        inpSearch.addEventListener('input', (e) => {
+          if (isComposingSearch || e.isComposing) return;
+          qUi.search = e.target.value;
+          qUi.page = 1;
+          refreshPracticeResultsOnly();
         });
       }
 
@@ -5993,47 +6397,122 @@
         });
       }
 
-      // 綁定作答、收藏、移出錯題與 3D 動畫對照
-      body.querySelectorAll('button[data-qid]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const qid = b.dataset.qid;
-          const oi = Number(b.dataset.oi);
-          const q = QUIZ_BY_ID.get(qid);
-          if (!q) return;
-          if (qUi.tab === 'mock') {
-            if (qUi.mockSubmitted) return;
-            qUi.mockAnswers[qid] = oi;
-          } else {
-            qStore.answers[qid] = oi;
-            if (!isQuestionCorrect(q, oi)) qStore.wrongs.add(qid);
-            persistQuizStore();
-          }
-          renderQuizModal();
-        });
-      });
-      body.querySelectorAll('button[data-star-q]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const qid = b.dataset.starQ;
-          if (qStore.bookmarks.has(qid)) qStore.bookmarks.delete(qid);
-          else qStore.bookmarks.add(qid);
-          persistQuizStore();
-          renderQuizModal();
-        });
-      });
-      body.querySelectorAll('button[data-rmwrong-q]').forEach((b) => {
-        b.addEventListener('click', () => {
-          qStore.wrongs.delete(b.dataset.rmwrongQ);
-          persistQuizStore();
-          renderQuizModal();
-        });
-      });
-      body.querySelectorAll('button[data-jump-q]').forEach((b) => {
-        b.addEventListener('click', () => {
-          const q = QUIZ_BY_ID.get(b.dataset.jumpQ);
-          if (q) launchQuizAnimation(q, currentContextList);
-        });
+      // 綁定卡片內作答、收藏、移出錯題與 3D 動畫對照
+      bindCardButtons(body, currentContextList);
+    }
+
+    // 全螢幕切換功能（頂部功能列 ＋ 題庫視窗同步支援，ESC 退出自動同步按鈕文字）
+    function syncFullscreenButtons() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      ['btn-fullscreen', 'btn-quiz-fullscreen'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = isFs ? '退出全螢幕' : '全螢幕';
+        el.classList.toggle('active-toggle', isFs);
       });
     }
+    function toggleFullscreen() {
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) {
+        const root = document.documentElement;
+        const req = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (req) Promise.resolve(req.call(root)).catch(() => {});
+      } else {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) Promise.resolve(exit.call(document)).catch(() => {});
+      }
+    }
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+    document.getElementById('btn-quiz-fullscreen').addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', syncFullscreenButtons);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
+
+    // 全站 UI 字級切換（中 md / 大 lg / 特大 xl，預設「大」，同步縮放四區介面與 3D 標籤）
+    function applyUiFontSize(sz) {
+      const valid = (sz === 'md' || sz === 'lg' || sz === 'xl') ? sz : 'lg';
+      document.body.classList.remove('uisize-md', 'uisize-lg', 'uisize-xl');
+      document.body.classList.add('uisize-' + valid);
+      document.querySelectorAll('#ui-size-group button[data-uisize]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.uisize === valid);
+      });
+      try { localStorage.setItem('optometry_ui_font_size', valid); } catch (_) {}
+      // 重新量測 3D 標籤寬高並即時重繪
+      labelElems.forEach((item) => {
+        const prevDisp = item.el.style.display;
+        item.el.style.visibility = 'hidden';
+        item.el.style.display = 'block';
+        item.bw = Math.max(72, item.el.offsetWidth || item.bw);
+        item.bh = Math.max(24, item.el.offsetHeight || item.bh);
+        item.el.style.display = prevDisp;
+        item.el.style.visibility = 'visible';
+      });
+      update3DLabels();
+    }
+    try {
+      applyUiFontSize(localStorage.getItem('optometry_ui_font_size') || 'lg');
+    } catch (_) {
+      applyUiFontSize('lg');
+    }
+    document.querySelectorAll('#ui-size-group button[data-uisize]').forEach((b) => {
+      b.addEventListener('click', () => applyUiFontSize(b.dataset.uisize));
+    });
+
+    // PWA 手機／iPad 桌面全螢幕應用程式安裝（比照視網膜調光 3D 實作：Service Worker ＋ Android 原生提示 ＋ iOS Safari 引導）
+    let deferredInstallPrompt = null;
+    const pwaModal = document.getElementById('pwa-install-modal');
+    const btnTriggerNativeInstall = document.getElementById('btn-trigger-native-install');
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (btnTriggerNativeInstall) btnTriggerNativeInstall.style.display = 'inline-block';
+    });
+
+    async function runPwaDiagnostics() {
+      const box = document.getElementById('pwa-diag-box');
+      if (!box) return;
+      const isHttps = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      let manifestOk = false;
+      let iconOk = false;
+      let swOk = false;
+      if (isHttps) {
+        try { const r = await fetch('./manifest.json', { cache: 'no-store' }); manifestOk = r.ok; } catch (_) {}
+        try { const r = await fetch('./icon-192.png', { cache: 'no-store' }); iconOk = r.ok; } catch (_) {}
+        try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            swOk = Boolean(reg && (reg.active || reg.installing || reg.waiting));
+          }
+        } catch (_) {}
+      }
+      const mark = (ok, yes, no) => '<span style="color:' + (ok ? '#059669' : '#dc2626') + ';font-weight:800;">[' + (ok ? '通過' : '缺漏') + ']</span> ' + (ok ? yes : no);
+      box.innerHTML = [
+        mark(isHttps, 'HTTPS 正式網址環境正常', '目前非 HTTPS（例如本機 file:// 檔案），須上傳至 GitHub Pages 或 Netlify 方可安裝全螢幕 App'),
+        mark(manifestOk, 'manifest.json 已正確載入', '尚未偵測到 manifest.json（請確認與 index.html 同層部署）'),
+        mark(iconOk, 'icon-192.png 桌面圖示已就緒', '尚未偵測到 icon-192.png（請確認圖示檔已一併上傳）'),
+        mark(swOk, 'sw.js 離線背景服務已啟動（支援 1,020 題離線刷題）', 'sw.js 尚未啟動（請確認已上傳 sw.js 並重新整理頁面）')
+      ].join('<br/>');
+    }
+
+    async function handlePwaInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (btnTriggerNativeInstall) btnTriggerNativeInstall.style.display = 'none';
+      } else {
+        pwaModal.classList.add('open');
+        runPwaDiagnostics();
+      }
+    }
+    document.getElementById('btn-install-pwa').addEventListener('click', handlePwaInstallClick);
+    btnTriggerNativeInstall.addEventListener('click', handlePwaInstallClick);
+    document.getElementById('btn-close-pwa-modal').addEventListener('click', () => pwaModal.classList.remove('open'));
+    pwaModal.addEventListener('click', (e) => { if (e.target === pwaModal) pwaModal.classList.remove('open'); });
     // 題庫字級切換（標準 md / 大字 lg / 特大 xl，預設「大字」並持久化記憶）
     function applyQuizFontSize(sz) {
       const valid = (sz === 'md' || sz === 'lg' || sz === 'xl') ? sz : 'lg';
@@ -6135,6 +6614,12 @@
               tp.t = (tp.t + dt * 0.16 * rate) % (blocked ? 0.68 : 1.0);
               tp.mesh.position.copy(tp.curve.getPointAt(tp.t));
             });
+            if (s3Refs.lipidParticles) {
+              s3Refs.lipidParticles.forEach((lp) => {
+                lp.t = (lp.t + dt * 0.24 * rate) % 1;
+                lp.mesh.position.copy(lp.curve.getPointAt(lp.t));
+              });
+            }
             const pulse = state.params.ch03Mode === 'pump' ? 1 + Math.sin(elapsed * 4.5) * 0.14 : 1;
             s3Refs.lacSac.scale.set(pulse, 1, pulse);
           }

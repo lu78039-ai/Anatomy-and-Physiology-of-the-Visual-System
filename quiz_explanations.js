@@ -28,9 +28,10 @@ window.OPTOMETRY_QUIZ_EXPLANATIONS = {
   },
   opt_115_05: {
     chapterId: 'ch03', structureId: 'adx_eyelid',
-    explain: 'Moll 氏腺為改良頂漿分泌汗腺，分布於眼瞼緣且以下眼瞼較多（B 正確）；Zeis 氏腺為睫毛毛囊旁之皮脂腺（非汗腺）；Meibomian 氏腺位於瞼板內不附著於睫毛毛囊。故選 B。',
-    animGuide: '觀察 Scene 3 上下眼瞼與瞼板腺結構，點選單一構造檢視眼瞼三類腺體分工。',
-    action: { ch03Mode: 'basal' }
+    explain: 'Moll 氏腺為改良頂漿分泌汗腺，分布於眼瞼緣且以下眼瞼較多（B 正確）；Zeis 氏腺為睫毛毛囊旁之皮脂腺（非汗腺）；外分泌汗腺分布於上下眼瞼皮膚（非僅下眼瞼）；Meibomian 氏腺位於瞼板內不附著於睫毛毛囊。故選 B。',
+    animGuide: '畫面已聚焦上下眼瞼腺體特寫：金黃垂直腺管為「麥氏腺（瞼板內，不附著睫毛）」、橘紅球囊為毛囊旁「蔡氏腺（皮脂腺）」、翠綠彎管為「Moll 氏腺（下眼瞼 9 條明顯多於上眼瞼 5 條）」、紫羅蘭捲球為「外分泌汗腺（上下眼瞼皆有）」；單擊任一腺體即可辨識名稱。',
+    action: { ch03Mode: 'basal' },
+    camera: { pos: [-30, 1.5, 9], target: [-12.5, 0, 0] }
   },
   opt_115_06: {
     chapterId: 'ch02', structureId: 'orb_seven_bones',

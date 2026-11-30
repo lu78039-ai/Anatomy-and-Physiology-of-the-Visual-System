@@ -494,7 +494,7 @@ def main():
             q_res = parse_question_pdf(q_path, exam_key)
             a_res = parse_answer_pdf(ans_path, is_mod)
 
-            # 表頭年度與類科核校：若 Q.pdf 內文年度與檔名年度不符（例如 110 Q.pdf 實為 111 年試題），立即隔離不匯入以防錯配答案！
+            # 表頭年度與類科核校：若 Q.pdf 或答案檔內文年度／類科與資料夾設定不符，立即隔離不匯入以防錯配答案！
             file_year = prefix.split("-")[0]
             quarantined = False
             if q_res["headerYear"] and q_res["headerYear"] != file_year:
@@ -502,9 +502,19 @@ def main():
                     f"已隔離：{src['roleLabel']} {prefix} Q.pdf 表頭年度為 {q_res['headerYear']}（與檔名 {file_year} 不符，避免錯配 {file_year} 年答案檔）"
                 )
                 quarantined = True
+            if q_res["headerRole"] and q_res["headerRole"] != src["roleLabel"]:
+                qa_report["headerMismatchWarnings"].append(
+                    f"已隔離：{src['roleLabel']} {prefix} Q.pdf 表頭類科為「{q_res['headerRole']}」（與資料夾「{src['roleLabel']}」不符，避免錯配答案檔）"
+                )
+                quarantined = True
             if a_res["headerYear"] and a_res["headerYear"] != file_year:
                 qa_report["headerMismatchWarnings"].append(
                     f"已隔離：{src['roleLabel']} {prefix} {'M' if is_mod else 'S'}.pdf 表頭年度為 {a_res['headerYear']}（與檔名 {file_year} 不符）"
+                )
+                quarantined = True
+            if a_res["headerRole"] and a_res["headerRole"] != src["roleLabel"]:
+                qa_report["headerMismatchWarnings"].append(
+                    f"已隔離：{src['roleLabel']} {prefix} {'M' if is_mod else 'S'}.pdf 表頭類科為「{a_res['headerRole']}」（與資料夾「{src['roleLabel']}」不符）"
                 )
                 quarantined = True
             if quarantined:
