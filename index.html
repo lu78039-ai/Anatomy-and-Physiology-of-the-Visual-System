@@ -41,15 +41,17 @@
       --radius-md: 10px;
       --radius-sm: 6px;
       --topbar-h: 56px;
-      --left-w: 274px;
-      --right-w: 368px;
-      --ui-scale: 1.12;
+      --bottom-h: 128px;
+      --left-w: 286px;
+      --right-w: 384px;
+      --ui-scale: 1.28;
+      --topbar-scale: 1.08;
       --font-sans: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
     }
 
-    body.uisize-md { --ui-scale: 1.00; }
-    body.uisize-lg { --ui-scale: 1.12; }
-    body.uisize-xl { --ui-scale: 1.24; }
+    body.uisize-md { --ui-scale: 1.14; --topbar-scale: 1.02; }
+    body.uisize-lg { --ui-scale: 1.28; --topbar-scale: 1.08; }
+    body.uisize-xl { --ui-scale: 1.42; --topbar-scale: 1.14; }
 
     * {
       box-sizing: border-box;
@@ -137,20 +139,21 @@
       z-index: 10;
     }
 
-    /* 頂部導覽列（支援 iOS 劉海安全區與窄螢幕橫向滑動防裁切） */
+    /* 頂部導覽列（支援 iOS 劉海安全區；桌面端整組自動換行防裁切，窄螢幕橫向滑動） */
     .topbar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      min-height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
-      padding: env(safe-area-inset-top, 0px) 12px 0 12px;
+      min-height: calc(54px + env(safe-area-inset-top, 0px));
+      padding: calc(env(safe-area-inset-top, 0px) + 4px) 10px 4px 10px;
       z-index: 30;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.92);
+      gap: 6px 10px;
+      background: rgba(255, 255, 255, 0.94);
       border-bottom: 1px solid var(--border-soft);
       backdrop-filter: blur(10px);
     }
@@ -158,15 +161,15 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
       flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: calc(14.5px * var(--ui-scale));
+      font-size: calc(14.5px * var(--topbar-scale));
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -176,40 +179,69 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: calc(11.5px * var(--ui-scale));
+      font-size: calc(11.5px * var(--topbar-scale));
       font-weight: 700;
       background: rgba(2, 132, 199, 0.12);
       color: var(--accent-blue-dark);
       border: 1px solid rgba(2, 132, 199, 0.28);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .od-badge {
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: calc(11px * var(--ui-scale));
+      font-size: calc(11px * var(--topbar-scale));
       font-weight: 700;
       background: rgba(15, 23, 42, 0.06);
       color: var(--text-sub);
       border: 1px solid var(--border-soft);
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1760px) {
+      .od-badge {
+        display: none;
+      }
     }
 
     .topbar-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      gap: 5px;
       min-width: 0;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .topbar-actions::-webkit-scrollbar {
       display: none;
+    }
+
+    .topbar-actions .btn {
+      font-size: calc(12.2px * var(--topbar-scale));
+      padding: 5px 8px;
+    }
+
+    .topbar-actions .seg-group {
+      display: inline-flex;
+      flex-wrap: nowrap !important;
+      flex-shrink: 0;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      background: rgba(15, 23, 42, 0.06);
+      border-radius: 9px;
+    }
+
+    .topbar-actions .seg-btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: calc(12px * var(--topbar-scale));
+      padding: 4px 8px;
     }
 
     .btn {
@@ -264,7 +296,7 @@
       position: fixed;
       top: calc(var(--topbar-h) + 10px);
       left: 10px;
-      bottom: 128px;
+      bottom: calc(var(--bottom-h) + 12px);
       width: var(--left-w);
       z-index: 20;
       display: flex;
@@ -333,7 +365,7 @@
     }
 
     .scene-tag {
-      font-size: 10px;
+      font-size: calc(10px * var(--ui-scale));
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -383,7 +415,7 @@
       position: fixed;
       top: calc(var(--topbar-h) + 10px);
       right: 10px;
-      bottom: 128px;
+      bottom: calc(var(--bottom-h) + 12px);
       width: var(--right-w);
       z-index: 20;
       display: flex;
@@ -504,7 +536,7 @@
       background: var(--accent-amber-bg);
       color: var(--accent-amber);
       border: 1px solid rgba(180, 83, 9, 0.35);
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--ui-scale));
       font-weight: 800;
       padding: 0 5px;
       border-radius: 4px;
@@ -515,7 +547,7 @@
     .floating-inset {
       position: fixed;
       left: calc(var(--left-w) + 20px);
-      bottom: 128px;
+      bottom: calc(var(--bottom-h) + 12px);
       z-index: 15;
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid var(--border-soft);
@@ -523,12 +555,12 @@
       padding: 8px 10px;
       box-shadow: var(--shadow-sm);
       backdrop-filter: blur(8px);
-      max-width: 250px;
+      max-width: 264px;
       pointer-events: auto;
     }
 
     .inset-title {
-      font-size: 11px;
+      font-size: calc(11px * var(--topbar-scale));
       font-weight: 800;
       color: var(--text-sub);
       margin-bottom: 4px;
@@ -543,7 +575,7 @@
 
     .vf-eye {
       text-align: center;
-      font-size: 10.5px;
+      font-size: calc(10.5px * var(--topbar-scale));
       font-weight: 700;
       color: var(--text-sub);
     }
@@ -552,7 +584,7 @@
     .pan-pad {
       position: fixed;
       right: calc(var(--right-w) + 20px);
-      bottom: 128px;
+      bottom: calc(var(--bottom-h) + 12px);
       z-index: 16;
       background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--border-soft);
@@ -560,7 +592,7 @@
       padding: 8px 10px;
       box-shadow: var(--shadow-sm);
       backdrop-filter: blur(8px);
-      width: 210px;
+      width: 220px;
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -570,7 +602,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: calc(11px * var(--topbar-scale));
       font-weight: 800;
       color: var(--text-sub);
     }
@@ -591,7 +623,7 @@
 
     .pan-arrows .btn {
       padding: 4px 0;
-      font-size: 11px;
+      font-size: calc(11px * var(--topbar-scale));
       text-align: center;
     }
 
@@ -599,7 +631,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font-size: 11px;
+      font-size: calc(11px * var(--topbar-scale));
       font-weight: 700;
       color: var(--text-main);
     }
@@ -917,6 +949,18 @@
 
     /* 行動裝置、iPad 直橫向與窄視窗響應式（斷點 1180 px，確保中央 3D 畫面不被左右面板擠壓） */
     @media (max-width: 1180px) {
+      .topbar {
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .topbar-actions {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
       .desktop-only {
         display: none !important;
       }
@@ -926,12 +970,12 @@
       }
 
       .brand-title {
-        font-size: calc(13px * var(--ui-scale));
+        font-size: calc(13px * var(--topbar-scale));
         max-width: 138px;
       }
 
       .left-panel, .right-panel {
-        top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + 6px);
+        top: calc(var(--topbar-h) + 6px);
         bottom: calc(158px + env(safe-area-inset-bottom, 0px));
         width: min(400px, 88vw);
         transform: translateX(-120%);
@@ -1193,7 +1237,7 @@
     /* 考題動畫對照懸浮卡（點擊國考題「動畫對照 3D」後顯示於畫布上方，對照當下 3D 動畫演繹） */
     .quiz-demo-banner {
       position: fixed;
-      top: 62px;
+      top: calc(var(--topbar-h) + 8px);
       left: 50%;
       transform: translateX(-50%);
       width: min(720px, calc(100vw - 560px));
@@ -1342,20 +1386,20 @@
       <button id="btn-audit" class="btn warn" type="button">待確認清單 (0)</button>
       <button id="btn-drag-mode" class="btn" type="button">拖曳：旋轉</button>
       <button id="btn-anim" class="btn active-toggle" type="button" title="開啟或暫停全部 3D 生理流動與神經傳導動畫">動畫：開</button>
-      <div id="label-mode-group" class="seg-group" role="group" aria-label="3D 標籤顯示模式" style="padding:2px;background:rgba(15,23,42,0.06);border-radius:9px;">
+      <div id="label-mode-group" class="seg-group" role="group" aria-label="3D 標籤顯示模式">
         <button type="button" class="seg-btn active" data-lmode="pick" title="點選 3D 單一構造才顯示名稱">標籤：點選</button>
         <button type="button" class="seg-btn" data-lmode="all" title="立即顯示當前分鏡全部構造標籤">全部</button>
         <button type="button" class="seg-btn" data-lmode="off" title="完全隱藏全部標籤與引導線">關閉</button>
       </div>
       <button id="btn-reset" class="btn" type="button">重設視角</button>
-      <div id="ui-size-group" class="seg-group" role="group" aria-label="全站介面字級" style="padding:2px;background:rgba(15,23,42,0.06);border-radius:9px;flex-shrink:0;">
-        <button type="button" class="seg-btn" data-uisize="md" title="標準介面字體">字：中</button>
-        <button type="button" class="seg-btn active" data-uisize="lg" title="大字體友善閱讀（預設）">大</button>
-        <button type="button" class="seg-btn" data-uisize="xl" title="特大字體（適合 iPad／手機）">特大</button>
+      <div id="ui-size-group" class="seg-group" role="group" aria-label="全站介面字級">
+        <button type="button" class="seg-btn" data-uisize="md" title="中字體（1.14 倍）">字：中</button>
+        <button type="button" class="seg-btn active" data-uisize="lg" title="大字體（預設，1.28 倍）">大</button>
+        <button type="button" class="seg-btn" data-uisize="xl" title="特大字體（1.42 倍，適合 iPad／手機）">特大</button>
       </div>
       <button id="btn-fullscreen" class="btn" type="button" title="切換瀏覽器全螢幕檢視（ESC 退出）">全螢幕</button>
       <button id="btn-install-pwa" class="btn" type="button" title="安裝為手機／iPad 桌面全螢幕獨立應用程式">安裝 App</button>
-      <button id="btn-hide-all" class="btn" type="button" title="將上下左右選單全部收合以完整看圖">全收合看圖</button>
+      <button id="btn-hide-all" class="btn" type="button" title="將上下左右選單全部收合以完整看圖">全收合</button>
       <button id="btn-collapse-top" class="btn" type="button" title="向上收合頂部選單">收上</button>
     </div>
   </header>
@@ -6427,7 +6471,25 @@
     document.addEventListener('fullscreenchange', syncFullscreenButtons);
     document.addEventListener('webkitfullscreenchange', syncFullscreenButtons);
 
-    // 全站 UI 字級切換（中 md / 大 lg / 特大 xl，預設「大」，同步縮放四區介面與 3D 標籤）
+    // 動態同步頂部與底部工具列實際高度，確保左右面板與懸浮卡在任何字級或換行下絕不被覆蓋
+    const topbarEl = document.querySelector('.topbar');
+    const bottomDockEl = document.querySelector('.bottom-dock');
+    function syncChromeHeights() {
+      if (topbarEl && topbarEl.offsetHeight > 0) {
+        document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
+      }
+      if (bottomDockEl && bottomDockEl.offsetHeight > 0) {
+        document.documentElement.style.setProperty('--bottom-h', (bottomDockEl.offsetHeight + 10) + 'px');
+      }
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      const chromeRo = new ResizeObserver(() => syncChromeHeights());
+      if (topbarEl) chromeRo.observe(topbarEl);
+      if (bottomDockEl) chromeRo.observe(bottomDockEl);
+    }
+    window.addEventListener('resize', syncChromeHeights);
+
+    // 全站 UI 字級切換（中 1.14 倍 / 大 1.28 倍預設 / 特大 1.42 倍，頂部按鈕獨立縮放防裁切）
     function applyUiFontSize(sz) {
       const valid = (sz === 'md' || sz === 'lg' || sz === 'xl') ? sz : 'lg';
       document.body.classList.remove('uisize-md', 'uisize-lg', 'uisize-xl');
@@ -6435,7 +6497,8 @@
       document.querySelectorAll('#ui-size-group button[data-uisize]').forEach((b) => {
         b.classList.toggle('active', b.dataset.uisize === valid);
       });
-      try { localStorage.setItem('optometry_ui_font_size', valid); } catch (_) {}
+      try { localStorage.setItem('optometry_ui_font_size_v2', valid); } catch (_) {}
+      requestAnimationFrame(() => syncChromeHeights());
       // 重新量測 3D 標籤寬高並即時重繪
       labelElems.forEach((item) => {
         const prevDisp = item.el.style.display;
@@ -6449,10 +6512,11 @@
       update3DLabels();
     }
     try {
-      applyUiFontSize(localStorage.getItem('optometry_ui_font_size') || 'lg');
+      applyUiFontSize(localStorage.getItem('optometry_ui_font_size_v2') || 'lg');
     } catch (_) {
       applyUiFontSize('lg');
     }
+    syncChromeHeights();
     document.querySelectorAll('#ui-size-group button[data-uisize]').forEach((b) => {
       b.addEventListener('click', () => applyUiFontSize(b.dataset.uisize));
     });
