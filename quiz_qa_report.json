@@ -1,0 +1,402 @@
+{
+  "generatedAt": "2026-11-30T22:51:41",
+  "duplicateFileWarnings": [
+    "重複 Q.pdf：驗光生 111 與 驗光生 110 檔案內容完全一致！"
+  ],
+  "headerMismatchWarnings": [
+    "已隔離：驗光生 110 Q.pdf 表頭年度為 111（與檔名 110 不符，避免錯配 110 年答案檔）"
+  ],
+  "parseIssues": [],
+  "correctionItems": [
+    {
+      "exam": "驗光師 107",
+      "noteText": "第9題答A或D者均給分。",
+      "corrections": {
+        "9": {
+          "raw": "#",
+          "note": "第9題答A或D者均給分",
+          "allCredit": false,
+          "acceptedAnswers": [
+            0,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "exam": "驗光師 110",
+      "noteText": "第44題答B或D者均給分。",
+      "corrections": {
+        "44": {
+          "raw": "#",
+          "note": "第44題答B或D者均給分",
+          "allCredit": false,
+          "acceptedAnswers": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "exam": "驗光師 114",
+      "noteText": "第32題答A或B或C或AB或AC或BC或ABC者均給分，第41題一律給分。",
+      "corrections": {
+        "32": {
+          "raw": "#",
+          "note": "第32題答A或B或C或AB或AC或BC或ABC者均給分",
+          "allCredit": false,
+          "acceptedAnswers": [
+            0,
+            1,
+            2
+          ]
+        },
+        "41": {
+          "raw": "#",
+          "note": "第41題一律給分",
+          "allCredit": true,
+          "acceptedAnswers": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "exam": "驗光師 115",
+      "noteText": "第20題答B或C或BC者均給分，第47題一律給分。",
+      "corrections": {
+        "20": {
+          "raw": "#",
+          "note": "第20題答B或C或BC者均給分",
+          "allCredit": false,
+          "acceptedAnswers": [
+            1,
+            2
+          ]
+        },
+        "47": {
+          "raw": "#",
+          "note": "第47題一律給分",
+          "allCredit": true,
+          "acceptedAnswers": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "exam": "驗光生 109",
+      "noteText": "第47題一律給分。",
+      "corrections": {
+        "47": {
+          "raw": "#",
+          "note": "第47題一律給分",
+          "allCredit": true,
+          "acceptedAnswers": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "exam": "驗光生 114",
+      "noteText": "第1題答A或C或AC者均給分。",
+      "corrections": {
+        "1": {
+          "raw": "#",
+          "note": "第1題答A或C或AC者均給分",
+          "allCredit": false,
+          "acceptedAnswers": [
+            0,
+            2
+          ]
+        }
+      }
+    }
+  ],
+  "embeddedImages": [],
+  "exams": [
+    {
+      "key": "optometrist_106_1",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "106",
+      "session": "106-1",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "106"
+    },
+    {
+      "key": "optometrist_106_2",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "106",
+      "session": "106-2",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "106"
+    },
+    {
+      "key": "optometrist_107",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "107",
+      "session": "107",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "M",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "107"
+    },
+    {
+      "key": "optometrist_108",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "108",
+      "session": "108",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "108"
+    },
+    {
+      "key": "optometrist_109",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "109",
+      "session": "109",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "109"
+    },
+    {
+      "key": "optometrist_110",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "110",
+      "session": "110",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "M",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "110"
+    },
+    {
+      "key": "optometrist_111",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "111",
+      "session": "111",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "111"
+    },
+    {
+      "key": "optometrist_112",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "112",
+      "session": "112",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "112"
+    },
+    {
+      "key": "optometrist_113",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "113",
+      "session": "113",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "113"
+    },
+    {
+      "key": "optometrist_114",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "114",
+      "session": "114",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "M",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "114"
+    },
+    {
+      "key": "optometrist_115",
+      "role": "optometrist",
+      "roleLabel": "驗光師",
+      "year": "115",
+      "session": "115",
+      "subject": "眼球解剖生理學與倫理法規",
+      "ansType": "M",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "115"
+    },
+    {
+      "key": "technician_106",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "106",
+      "session": "106",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "106"
+    },
+    {
+      "key": "technician_107",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "107",
+      "session": "107",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "107"
+    },
+    {
+      "key": "technician_108",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "108",
+      "session": "108",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "108"
+    },
+    {
+      "key": "technician_109",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "109",
+      "session": "109",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "M",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "109"
+    },
+    {
+      "key": "technician_111",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "111",
+      "session": "111",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "111"
+    },
+    {
+      "key": "technician_112",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "112",
+      "session": "112",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "112"
+    },
+    {
+      "key": "technician_113",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "113",
+      "session": "113",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "113"
+    },
+    {
+      "key": "technician_114",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "114",
+      "session": "114",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "M",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "114"
+    },
+    {
+      "key": "technician_115",
+      "role": "technician",
+      "roleLabel": "驗光生",
+      "year": "115",
+      "session": "115",
+      "subject": "眼球構造與倫理法規概要",
+      "ansType": "S",
+      "count": 50,
+      "hasImages": false,
+      "headerYear": "115"
+    }
+  ],
+  "stats": {
+    "totalExams": 20,
+    "totalQuestions": 1000,
+    "byRole": {
+      "驗光師": 550,
+      "驗光生": 450
+    },
+    "byDomain": {
+      "anatomy": 613,
+      "clinical": 107,
+      "law": 280
+    },
+    "byChapter": {
+      "ch01": 42,
+      "ch02": 29,
+      "ch03": 73,
+      "ch04": 69,
+      "ch05": 100,
+      "ch06": 50,
+      "ch07": 125,
+      "ch08": 56,
+      "ch09": 27,
+      "ch10": 50,
+      "ch11": 65,
+      "ch12": 34
+    },
+    "totalParseIssues": 0,
+    "totalDuplicateFiles": 1,
+    "totalHeaderMismatches": 1,
+    "totalModifiedExams": 6,
+    "totalImageExams": 0
+  }
+}
