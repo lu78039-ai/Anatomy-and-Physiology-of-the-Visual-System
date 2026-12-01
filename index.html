@@ -602,17 +602,44 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
       font-size: calc(11px * var(--topbar-scale));
       font-weight: 800;
       color: var(--text-sub);
     }
 
-    .pan-pad.collapsed .pan-pad-body {
+    .pan-pad-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pan-pad .pan-title-short {
       display: none;
     }
 
+    .pan-pad.collapsed .pan-title-full {
+      display: none;
+    }
+
+    .pan-pad.collapsed .pan-title-short {
+      display: inline;
+    }
+
+    .pan-pad.collapsed .pan-pad-body {
+      display: none !important;
+    }
+
     .pan-pad.collapsed {
-      width: auto;
+      width: auto !important;
+      padding: 4px 8px !important;
+      gap: 0 !important;
+      border-radius: 999px;
+    }
+
+    .pan-pad .btn {
+      min-height: 26px;
+      padding: 3px 8px;
     }
 
     .pan-arrows {
@@ -954,7 +981,14 @@
         gap: 8px;
       }
 
+      .brand-group {
+        flex-shrink: 1;
+        max-width: 260px;
+        overflow: hidden;
+      }
+
       .topbar-actions {
+        flex: 1;
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: none;
@@ -976,7 +1010,7 @@
 
       .left-panel, .right-panel {
         top: calc(var(--topbar-h) + 6px);
-        bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(var(--bottom-h) + 8px);
         width: min(400px, 88vw);
         transform: translateX(-120%);
         transition: transform 0.22s ease;
@@ -993,15 +1027,15 @@
 
       .floating-inset {
         left: 10px;
-        bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(var(--bottom-h) + 8px);
         max-width: 195px;
         padding: 7px 9px;
       }
 
       .pan-pad {
         right: 10px;
-        bottom: calc(158px + env(safe-area-inset-bottom, 0px));
-        width: 184px;
+        bottom: calc(var(--bottom-h) + 8px);
+        width: 196px;
         padding: 7px 9px;
       }
 
@@ -1021,11 +1055,68 @@
       }
     }
 
+    /* 手機窄螢幕（768 px 以下）：頂部標題列與功能按鈕列分為獨立上下兩列，避免固定標題擠壓或遮蔽功能鍵 */
+    @media (max-width: 768px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: calc(env(safe-area-inset-top, 0px) + 5px) 8px 5px 8px;
+      }
+
+      .brand-group {
+        width: 100%;
+        max-width: none;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .brand-title {
+        font-size: 13px;
+        max-width: none;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .scene-pill {
+        font-size: 11px;
+        padding: 2px 7px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        flex: none;
+        gap: 5px;
+        padding: 2px 0 3px 0;
+      }
+
+      .topbar-actions .btn,
+      .topbar-actions .seg-btn {
+        font-size: 13px;
+        min-height: 34px;
+        padding: 5px 9px;
+      }
+
+      .floating-inset.inset-hint-only {
+        display: none;
+      }
+    }
+
     /* 手機與 iPad 觸控裝置人體工學強化（放大點擊目標與滑桿拉把，防止誤觸） */
     @media (pointer: coarse) {
       .btn, .seg-btn {
         min-height: 36px;
         padding: 7px 12px;
+      }
+
+      .pan-pad .btn {
+        min-height: 28px;
+        padding: 3px 8px;
+      }
+
+      .pan-arrows .btn {
+        min-height: 30px;
+        padding: 4px 0;
       }
 
       .chapter-btn {
@@ -1436,10 +1527,11 @@
   <!-- 浮動螢幕水平與垂直位置平移控制卡 -->
   <div id="pan-pad" class="pan-pad" aria-label="畫面位置平移控制">
     <div class="pan-pad-head">
-      <span>物件螢幕位置平移</span>
-      <button id="btn-toggle-panpad" class="btn" type="button" style="padding:1px 6px;font-size:10.5px;">收合</button>
+      <span class="pan-title-full">物件螢幕位置平移</span>
+      <span class="pan-title-short">平移</span>
+      <button id="btn-toggle-panpad" class="btn" type="button" style="padding:1px 7px;font-size:11px;">收合</button>
     </div>
-    <div class="pan-pad-body" style="display:flex;flex-direction:column;gap:6px;">
+    <div class="pan-pad-body">
       <div class="pan-slider-row">
         <div><span>水平位置（左 / 右）</span><span id="val-pan-x" class="slider-val">0%</span></div>
         <input id="rng-pan-x" type="range" min="-100" max="100" step="2" value="0" />
@@ -1514,7 +1606,7 @@
         <li><strong>Android（請用正式 Chrome 開啟，勿用 LINE 內建瀏覽器）</strong>：點擊下方「立即安裝全螢幕 App」，或於右上角選單點「<strong>安裝應用程式</strong>」（若出現兩個選項，請選「<strong>安裝</strong>」，勿選「建立捷徑」）。</li>
         <li><strong>iPhone ／ iPad（請用 Safari 開啟）</strong>：點擊工具列「<strong>分享</strong>」按鈕 → 選擇「<strong>加入主畫面</strong>」→ 點擊「<strong>新增</strong>」，從桌面開啟即為無網址列全螢幕獨立 App。</li>
       </ol>
-      <p style="font-size:12.5px;color:#64748b;line-height:1.6;">部署提醒：請將 <code>index.html</code>、<code>manifest.json</code>、<code>sw.js</code>、<code>icon-192.png</code>、<code>icon-512.png</code> 以及 <code>quiz_bank.js</code>、<code>quiz_explanations.js</code>、<code>quiz_exp_111.js</code> 至 <code>quiz_exp_114.js</code> 放於同一資料夾一併上傳至 GitHub Pages 或 Netlify（HTTPS 網址），即可於手機安裝並支援離線刷題。</p>
+      <p style="font-size:12.5px;color:#64748b;line-height:1.6;">部署提醒：請將 <code>index.html</code>、<code>manifest.json</code>、<code>sw.js</code>、<code>icon-192.png</code>、<code>icon-512.png</code> 以及 <code>quiz_bank.js</code>、<code>quiz_explanations.js</code>、<code>quiz_exp_106.js</code> 至 <code>quiz_exp_114.js</code> 放於同一資料夾一併上傳至 GitHub Pages 或 Netlify（HTTPS 網址），即可於手機安裝並支援離線刷題。</p>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap;">
         <button id="btn-trigger-native-install" class="btn primary" type="button" style="display:none;">立即安裝全螢幕 App</button>
         <button id="btn-close-pwa-modal" class="btn" type="button">我知道了</button>
@@ -2472,13 +2564,18 @@
     }, 6000);
   </script>
 
-  <!-- 外掛官方 1,000 題題庫與近 5 年（115 至 111 年）精編詳解模組（本機雙擊免伺服器離線直接載入，零 CORS 限制） -->
+  <!-- 外掛官方 1,000 題題庫與 115 至 106 年全 10 年度精編詳解模組（本機雙擊免伺服器離線直接載入，零 CORS 限制） -->
   <script src="./quiz_bank.js"></script>
   <script src="./quiz_explanations.js"></script>
   <script src="./quiz_exp_114.js"></script>
   <script src="./quiz_exp_113.js"></script>
   <script src="./quiz_exp_112.js"></script>
   <script src="./quiz_exp_111.js"></script>
+  <script src="./quiz_exp_110.js"></script>
+  <script src="./quiz_exp_109.js"></script>
+  <script src="./quiz_exp_108.js"></script>
+  <script src="./quiz_exp_107.js"></script>
+  <script src="./quiz_exp_106.js"></script>
 
   <!-- Three.js 高精細醫學攝影棚四層級多尺度 3D 引擎（比照視網膜調光互動模型質感標準） -->
   <script type="module">
@@ -5320,6 +5417,7 @@
     function renderFloatingInset() {
       const box = document.getElementById('floating-inset');
       const ch = getChapter(state.chapterId);
+      box.classList.toggle('inset-hint-only', ch.id !== 'ch12' && ch.scene !== 'scene4');
       if (ch.id === 'ch12') {
         const les = state.params.ch12Lesion;
         const drawEyeVF = (side) => {
@@ -5738,10 +5836,12 @@
     });
     document.getElementById('tab-restore-all').addEventListener('click', () => {
       document.body.classList.remove('hide-top', 'hide-bottom', 'hide-left', 'hide-right', 'zen-mode');
-      const pad = document.getElementById('pan-pad');
-      const padBtn = document.getElementById('btn-toggle-panpad');
-      if (pad) pad.classList.remove('collapsed');
-      if (padBtn) padBtn.textContent = '收合';
+      if (window.innerWidth > 1180) {
+        const pad = document.getElementById('pan-pad');
+        const padBtn = document.getElementById('btn-toggle-panpad');
+        if (pad) pad.classList.remove('collapsed');
+        if (padBtn) padBtn.textContent = '收合';
+      }
     });
     function setLabelMode(mode) {
       state.labelMode = (mode === 'all' || mode === 'off') ? mode : 'pick';
@@ -5827,6 +5927,13 @@
       const collapsed = pad.classList.toggle('collapsed');
       e.target.textContent = collapsed ? '展開' : '收合';
     });
+    // 手機與平板（1180 px 以下）初始預設收合平移控制卡，確保中央眼球完全無遮擋
+    if (window.innerWidth <= 1180) {
+      const initPad = document.getElementById('pan-pad');
+      const initPadBtn = document.getElementById('btn-toggle-panpad');
+      if (initPad) initPad.classList.add('collapsed');
+      if (initPadBtn) initPadBtn.textContent = '展開';
+    }
     const auditModal = document.getElementById('audit-modal');
     document.getElementById('btn-audit').addEventListener('click', () => auditModal.classList.add('open'));
     document.getElementById('btn-close-audit').addEventListener('click', () => auditModal.classList.remove('open'));
