@@ -977,22 +977,20 @@
     /* 行動裝置、iPad 直橫向與窄視窗響應式（斷點 1180 px，確保中央 3D 畫面不被左右面板擠壓） */
     @media (max-width: 1180px) {
       .topbar {
-        flex-wrap: nowrap;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 6px;
       }
 
       .brand-group {
         flex-shrink: 1;
-        max-width: 260px;
+        max-width: 210px;
         overflow: hidden;
       }
 
       .topbar-actions {
         flex: 1;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
+        flex-wrap: wrap;
+        overflow: visible;
       }
 
       .desktop-only {
@@ -1001,11 +999,13 @@
 
       .mobile-only {
         display: inline-flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .brand-title {
         font-size: calc(13px * var(--topbar-scale));
-        max-width: 138px;
+        max-width: 120px;
       }
 
       .left-panel, .right-panel {
@@ -1055,46 +1055,53 @@
       }
     }
 
-    /* 手機窄螢幕（768 px 以下）：頂部標題列與功能按鈕列分為獨立上下兩列，避免固定標題擠壓或遮蔽功能鍵 */
-    @media (max-width: 768px) {
+    /* 手機與直向平板（1024 px 以下，涵蓋手機直橫向與桌面模式視窗）：隱藏佔位固定標題，單排常駐 5 鍵 ＋ 一鍵「更多 ▾」多行完整展開（免橫向滑動） */
+    @media (max-width: 1024px) {
       .topbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
-        padding: calc(env(safe-area-inset-top, 0px) + 5px) 8px 5px 8px;
+        min-height: 0;
+        padding: calc(env(safe-area-inset-top, 0px) + 5px) 6px 5px 6px;
+        gap: 0;
       }
 
       .brand-group {
-        width: 100%;
-        max-width: none;
-        justify-content: space-between;
-        gap: 6px;
-      }
-
-      .brand-title {
-        font-size: 13px;
-        max-width: none;
-        flex: 1;
-        min-width: 0;
-      }
-
-      .scene-pill {
-        font-size: 11px;
-        padding: 2px 7px;
+        display: none !important;
       }
 
       .topbar-actions {
         width: 100%;
         flex: none;
-        gap: 5px;
-        padding: 2px 0 3px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 0;
+        overflow: visible;
+        touch-action: manipulation;
       }
 
       .topbar-actions .btn,
       .topbar-actions .seg-btn {
         font-size: 13px;
         min-height: 34px;
-        padding: 5px 9px;
+        padding: 5px 8px;
+      }
+
+      .topbar-actions .mobile-overflow-item {
+        display: none !important;
+      }
+
+      .topbar.mobile-tools-open .topbar-actions {
+        justify-content: flex-start;
+        gap: 6px;
+        max-height: 55vh;
+        overflow-y: auto;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .topbar.mobile-tools-open .topbar-actions .mobile-overflow-item {
+        display: inline-flex !important;
       }
 
       .floating-inset.inset-hint-only {
@@ -1471,26 +1478,27 @@
       <span id="axis-badge" class="od-badge desktop-only">右眼 OD 基準</span>
     </div>
     <div class="topbar-actions">
-      <button id="btn-mobile-chapters" class="btn mobile-only" type="button">章節圖層</button>
-      <button id="btn-mobile-detail" class="btn mobile-only" type="button">構造解析</button>
+      <button id="btn-mobile-chapters" class="btn mobile-only" type="button" title="開啟章節與圖層清單">章節</button>
+      <button id="btn-mobile-detail" class="btn mobile-only" type="button" title="開啟構造解析與國考重點">解析</button>
       <button id="btn-quiz" class="btn primary" type="button">國考題庫 (1020)</button>
-      <button id="btn-audit" class="btn warn" type="button">待確認清單 (0)</button>
-      <button id="btn-drag-mode" class="btn" type="button">拖曳：旋轉</button>
-      <button id="btn-anim" class="btn active-toggle" type="button" title="開啟或暫停全部 3D 生理流動與神經傳導動畫">動畫：開</button>
-      <div id="label-mode-group" class="seg-group" role="group" aria-label="3D 標籤顯示模式">
+      <button id="btn-mobile-more" class="btn mobile-only" type="button" aria-expanded="false" title="展開或收合全部功能工具">更多 ▾</button>
+      <button id="btn-audit" class="btn warn mobile-overflow-item" type="button">待確認清單 (0)</button>
+      <button id="btn-drag-mode" class="btn mobile-overflow-item" type="button">拖曳：旋轉</button>
+      <button id="btn-anim" class="btn active-toggle mobile-overflow-item" type="button" title="開啟或暫停全部 3D 生理流動與神經傳導動畫">動畫：開</button>
+      <div id="label-mode-group" class="seg-group mobile-overflow-item" role="group" aria-label="3D 標籤顯示模式">
         <button type="button" class="seg-btn active" data-lmode="pick" title="點選 3D 單一構造才顯示名稱">標籤：點選</button>
         <button type="button" class="seg-btn" data-lmode="all" title="立即顯示當前分鏡全部構造標籤">全部</button>
         <button type="button" class="seg-btn" data-lmode="off" title="完全隱藏全部標籤與引導線">關閉</button>
       </div>
-      <button id="btn-reset" class="btn" type="button">重設視角</button>
-      <div id="ui-size-group" class="seg-group" role="group" aria-label="全站介面字級">
+      <button id="btn-reset" class="btn mobile-overflow-item" type="button">重設視角</button>
+      <div id="ui-size-group" class="seg-group mobile-overflow-item" role="group" aria-label="全站介面字級">
         <button type="button" class="seg-btn" data-uisize="md" title="中字體（1.14 倍）">字：中</button>
         <button type="button" class="seg-btn active" data-uisize="lg" title="大字體（預設，1.28 倍）">大</button>
         <button type="button" class="seg-btn" data-uisize="xl" title="特大字體（1.42 倍，適合 iPad／手機）">特大</button>
       </div>
-      <button id="btn-fullscreen" class="btn" type="button" title="切換瀏覽器全螢幕檢視（ESC 退出）">全螢幕</button>
-      <button id="btn-install-pwa" class="btn" type="button" title="安裝為手機／iPad 桌面全螢幕獨立應用程式">安裝 App</button>
-      <button id="btn-hide-all" class="btn" type="button" title="將上下左右選單全部收合以完整看圖">全收合</button>
+      <button id="btn-fullscreen" class="btn mobile-overflow-item" type="button" title="切換瀏覽器全螢幕檢視（ESC 退出）">全螢幕</button>
+      <button id="btn-install-pwa" class="btn mobile-overflow-item" type="button" title="安裝為手機／iPad 桌面全螢幕獨立應用程式">安裝 App</button>
+      <button id="btn-hide-all" class="btn mobile-overflow-item" type="button" title="將上下左右選單全部收合以完整看圖">全收合</button>
       <button id="btn-collapse-top" class="btn" type="button" title="向上收合頂部選單">收上</button>
     </div>
   </header>
@@ -6581,6 +6589,7 @@
     // 動態同步頂部與底部工具列實際高度，確保左右面板與懸浮卡在任何字級或換行下絕不被覆蓋
     const topbarEl = document.querySelector('.topbar');
     const bottomDockEl = document.querySelector('.bottom-dock');
+    const btnMobileMore = document.getElementById('btn-mobile-more');
     function syncChromeHeights() {
       if (topbarEl && topbarEl.offsetHeight > 0) {
         document.documentElement.style.setProperty('--topbar-h', topbarEl.offsetHeight + 'px');
@@ -6588,6 +6597,28 @@
       if (bottomDockEl && bottomDockEl.offsetHeight > 0) {
         document.documentElement.style.setProperty('--bottom-h', (bottomDockEl.offsetHeight + 10) + 'px');
       }
+    }
+    function setMobileToolsOpen(open) {
+      if (!topbarEl || !btnMobileMore) return;
+      topbarEl.classList.toggle('mobile-tools-open', open);
+      btnMobileMore.textContent = open ? '收合 ▴' : '更多 ▾';
+      btnMobileMore.classList.toggle('active-toggle', open);
+      btnMobileMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+      requestAnimationFrame(() => syncChromeHeights());
+    }
+    if (btnMobileMore) {
+      btnMobileMore.addEventListener('click', () => {
+        setMobileToolsOpen(!topbarEl.classList.contains('mobile-tools-open'));
+      });
+    }
+    ['btn-mobile-chapters', 'btn-mobile-detail', 'btn-quiz', 'btn-hide-all', 'btn-collapse-top'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('click', () => setMobileToolsOpen(false));
+    });
+    if (container) {
+      container.addEventListener('pointerdown', () => {
+        if (topbarEl && topbarEl.classList.contains('mobile-tools-open')) setMobileToolsOpen(false);
+      });
     }
     if (typeof ResizeObserver !== 'undefined') {
       const chromeRo = new ResizeObserver(() => syncChromeHeights());
@@ -6634,7 +6665,16 @@
     const btnTriggerNativeInstall = document.getElementById('btn-trigger-native-install');
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const hadSwController = Boolean(navigator.serviceWorker.controller);
+      let swReloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadSwController || swReloading) return;
+        swReloading = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+      }).catch(() => {});
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {

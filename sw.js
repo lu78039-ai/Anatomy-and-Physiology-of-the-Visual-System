@@ -1,4 +1,4 @@
-const CACHE_NAME = 'eye-anatomy-3d-v4';
+const CACHE_NAME = 'eye-anatomy-3d-v5';
 const LOCAL_ASSETS = [
   './',
   './index.html',
